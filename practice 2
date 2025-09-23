@@ -1,0 +1,538 @@
+*****************PRINT DIGITS FROM RIGHT TO LEFT****************************************
+
+import java.util.Scanner;
+
+public class ReverseDigits {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        
+        System.out.print("Enter a number: ");
+        int number = scanner.nextInt();
+
+        System.out.print("Digits from right to left: ");
+        while (number > 0) {
+            int digit = number / 100; 
+            System.out.print(digit + " ");
+            number %= 10; 
+        }
+
+        scanner.close();
+    }
+}
+
+
+
+*********************PRINT DIGITS FROM LEFT TO RIGHT*******************************************
+
+import java.util.Scanner;
+
+public class PrintDigits {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        
+        System.out.print("Enter a number: ");
+        int number = scanner.nextInt();
+
+        
+        String numStr = Integer.toString(number);
+
+        System.out.print("Digits from left to right: ");
+        for (int i = 0; i < numStr.length(); i++) {
+            System.out.print(numStr.charAt(i) + " ");
+        }
+
+        scanner.close();
+    }
+}
+
+*********************************************COUNT A DIGITS****************************
+
+import java.util.Scanner;
+
+public class CountDigits {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int number = scanner.nextInt();
+
+        int count = 0;
+        int temp = Math.abs(number); 
+
+       
+        do {
+            count++;
+            temp /= 10;
+        } while (temp != 0);
+
+        System.out.println("Number of digits: " + count);
+
+        scanner.close();
+    }
+}
+
+
+**************************SUM OF DIGITS***************************************
+
+
+import java.util.Scanner;
+
+public class CountDigits {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a 4-digit number: ");
+        int n = scan.nextInt();
+
+        int fd = (n / 1000) % 10;
+        int sd = (n / 100) % 10;  
+        int td = (n / 10) % 10;  
+        int frd = n % 10;   
+
+        int sum = fd + sd + td + frd;
+
+        System.out.println("Sum of digits: " + sum);
+
+        scan.close();
+    }
+}
+
+
+**********************************AMSTRONG NUMBERS**********************************
+
+import java.util.Scanner;
+
+public class ArmstrongSimple {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+        int original = num;
+        int sum = 0;
+
+        while (num > 0) {
+            int digit = num % 10;
+            sum += digit * digit * digit; 
+            num /= 10;
+        }
+
+        if (sum == original) {
+            System.out.println(original + " is an Armstrong number.");
+        } else {
+            System.out.println(original + " is NOT an Armstrong number.");
+        }
+
+        scan.close();
+    }
+}
+
+
+*******************************HARSHAD NUYMBERS**************************************
+
+import java.util.Scanner;
+
+public class HarshadCheck {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+        int original = num;
+        int sum = 0;
+
+        while (num > 0) {
+            int digit = num % 10;
+            sum += digit;
+            num /= 10;
+        }
+
+        
+        if (original % sum == 0) {
+            System.out.println(original + " is a Harshad number.");
+        } else {
+            System.out.println(original + " is NOT a Harshad number.");
+        }
+
+        scan.close();
+    }
+}
+
+
+*********************************SPY NUMBERS**********************************
+
+SUM OF DIGITS = PRODUCT OF DIGIT
+
+import java.util.Scanner;
+
+public class SpyNumberCheck {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+
+        int sum = 0, product = 1;
+        int temp = num;
+
+        while (temp > 0) {
+            int digit = temp % 10;
+            sum += digit;
+            product *= digit;
+            temp /= 10;
+        }
+
+        if (sum == product) {
+            System.out.println(num + " is a Spy Number.");
+        } else {
+            System.out.println(num + " is NOT a Spy Number.");
+        }
+
+        scan.close();
+    }
+}
+
+
+********************************NEON NUMBER*****************************************
+
+//9=Square of 9 =81---->
+//8+1=9;
+
+import java.util.Scanner;
+
+public class NeonNumberCheck {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+
+        int square = num * num;
+        int sum = 0;
+
+        while (square > 0) {
+            sum += square % 10;
+            square /= 10;
+        }
+
+        if (sum == num) {
+            System.out.println(num + " is a Neon Number.");
+        } else {
+            System.out.println(num + " is NOT a Neon Number.");
+        }
+
+        scan.close();
+    }
+}
+
+
+**********************************REVERSE A NUMBER****************************************
+
+import java.util.Scanner;
+
+public class ReverseNumber {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+        int reversed = 0;
+
+        while (num != 0) {
+            int digit = num % 10;
+            reversed = reversed * 10 + digit;
+            num /= 10;
+        }
+
+        System.out.println("Reversed number: " + reversed);
+
+        scan.close();
+    }
+}
+
+
+****************************PALINDROME NUMBER*********************************
+
+import java.util.Scanner;
+
+public class PalindromeCheck {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+        int original = num;
+        int reversed = 0;
+
+        while (num != 0) {
+            int digit = num % 10;
+            reversed = reversed * 10 + digit;
+            num /= 10;
+        }
+
+        if (original == reversed) {
+            System.out.println(original + " is a Palindrome number.");
+        } else {
+            System.out.println(original + " is NOT a Palindrome number.");
+        }
+
+        scan.close();
+    }
+}
+
+
+************************STRONG NUMBERS******************************
+
+
+import java.util.Scanner;
+
+public class StrongNumberCheck {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+        int original = num;
+        int sum = 0;
+
+        while (num > 0) {
+            int digit = num % 10;
+            sum += factorial(digit);
+            num /= 10;
+        }
+
+        if (sum == original) {
+            System.out.println(original + " is a Strong Number.");
+        } else {
+            System.out.println(original + " is NOT a Strong Number.");
+        }
+
+        scan.close();
+    }
+
+    // Method to calculate factorial
+    public static int factorial(int n) {
+        int fact = 1;
+        for (int i = 2; i <= n; i++) {
+            fact *= i;
+        }
+        return fact;
+    }
+}
+
+
+****************************MAGIC NUMBER***********************************************
+
+
+import java.util.Scanner;
+
+public class MagicNumberCheck {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+        int result = num;
+
+        // Reduce to single digit
+        while (result > 9) {
+            int sum = 0;
+            while (result > 0) {
+                sum += result % 10;
+                result /= 10;
+            }
+            result = sum;
+        }
+
+        if (result == 1) {
+            System.out.println(num + " is a Magic Number.");
+        } else {
+            System.out.println(num + " is NOT a Magic Number.");
+        }
+
+        scan.close();
+    }
+}
+
+
+***************************CENTER DIGIT OF A NUMBER******************************
+
+import java.util.Scanner;
+
+public class CenterDigit {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number with odd number of digits: ");
+        String numStr = scan.nextLine();
+
+        int length = numStr.length();
+
+        if (length % 2 == 0) {
+            System.out.println("The number has even digits. No single center digit.");
+        } else {
+            int centerIndex = length / 2;
+            char centerDigit = numStr.charAt(centerIndex);
+            System.out.println("Center digit: " + centerDigit);
+        }
+
+        scan.close();
+    }
+}
+
+
+***************************************FREQUENCY OF NUMBER*****************************
+
+import java.util.Scanner;
+
+public class DigitFrequency {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+
+        int[] freq = new int[10]; // Array to store frequency of digits 0–9
+
+        int temp = num;
+        while (temp > 0) {
+            int digit = temp % 10;
+            freq[digit]++;
+            temp /= 10;
+        }
+
+        System.out.println("Digit frequencies in " + num + ":");
+        for (int i = 0; i < freq.length; i++) {
+            if (freq[i] > 0) {
+                System.out.println("Digit " + i + " → " + freq[i] + " time(s)");
+            }
+        }
+
+        scan.close();
+    }
+}
+
+
+*******************************GCD***********************************
+
+
+import java.util.Scanner;
+
+public class GCDCalculator {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter first number: ");
+        int a = scan.nextInt();
+
+        System.out.print("Enter second number: ");
+        int b = scan.nextInt();
+
+        int gcd = findGCD(a, b);
+        System.out.println("GCD of " + a + " and " + b + " is: " + gcd);
+
+        scan.close();
+    }
+
+    // Euclidean algorithm to find GCD
+    public static int findGCD(int x, int y) {
+        while (y != 0) {
+            int temp = y;
+            y = x % y;
+            x = temp;
+        }
+        return x;
+    }
+}
+
+
+*************************************SWAP FIRST AND LAST DIGIT***********************
+
+
+import java.util.Scanner;
+
+public class SwapDigits {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+        String numStr = Integer.toString(num);
+
+        if (numStr.length() < 2) {
+            System.out.println("Number must have at least two digits.");
+        } else {
+            char first = numStr.charAt(0);
+            char last = numStr.charAt(numStr.length() - 1);
+
+            // Swap first and last digits
+            String swapped = last + numStr.substring(1, numStr.length() - 1) + first;
+
+            System.out.println("Number after swapping first and last digit: " + swapped);
+        }
+
+        scan.close();
+    }
+}
+
+
+*********************************PRODUCT IF DIGIT*******************************
+
+
+
+import java.util.Scanner;
+
+public class CountDigits {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a 4-digit number: ");
+        int n = scan.nextInt();
+
+        int fd = (n / 1000) % 10;
+        int sd = (n / 100) % 10;  
+        int td = (n / 10) % 10;  
+        int frd = n % 10;   
+
+        int sum = fd * sd * td * frd;
+
+        System.out.println("Sum of digits: " + sum);
+
+        scan.close();
+}
+}
+
+******************************SUM OF EVEN DIGHITS****************************************8
+
+
+import java.util.Scanner;
+
+public class SumEvenDigits {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scan.nextInt();
+        int sum = 0;
+
+        while (num > 0) {
+            int digit = num % 10;
+            if (digit % 2 == 0) {
+                sum += digit;
+            }
+            num /= 10;
+        }
+
+        System.out.println("Sum of even digits: " + sum);
+
+        scan.close();
+    }
+}
+
+
+
+
+
+       
